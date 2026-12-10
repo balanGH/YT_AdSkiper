@@ -1,3 +1,12 @@
+// ==UserScript==
+// @name         YT AdSkiper
+// @version      1.0.0
+// @description  Auto-skips YouTube video ads and removes page ads/popups.
+// @match        *://*.youtube.com/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+
 /**
  * Script to automatically detect and remove YouTube ads and popups such as the "My Ad Center" dialog.
  * 

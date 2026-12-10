@@ -19,6 +19,20 @@ A lightweight userscript that automatically detects and skips YouTube video ads,
 
 Alternatively, paste the script into the browser DevTools console for a one-off run on the current tab.
 
+### As a TabTamer custom script
+
+The script also runs as a custom JavaScript rule in [TabTamer](../TabTamer), a Chrome extension that can run custom JavaScript on matching sites:
+
+1. In `chrome://extensions`, open TabTamer's **Details** and turn on **Allow User Scripts** (Chrome 138+). On Chrome 120–137, turn on **Developer mode** instead.
+2. Open TabTamer **Settings → Dark mode & scripts** and add a rule:
+   - **Site:** `youtube.com` (this also covers `www.` and `m.`)
+   - **JavaScript:** the full contents of [`yt_adskip.js`](yt_adskip.js)
+   - **Context:** isolated (the default)
+   - **Run at:** DOM ready or after load
+3. Save and reload any open YouTube tabs. The console should show `Remove Adblock Thing: Script started`.
+
+This only skips YouTube ads. To block ads on every site, use a dedicated blocker such as uBlock Origin Lite.
+
 ## Configuration
 
 Flags live at the top of the IIFE in [`yt_adskip.js`](yt_adskip.js):
